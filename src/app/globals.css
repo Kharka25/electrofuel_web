@@ -1,26 +1,56 @@
 @import "tailwindcss";
 
+/*
+ * Electrofuel design tokens.
+ * Brand green is anchored on primary-800 (#056B4B) from the logo.
+ */
+@theme {
+  --color-primary-50: #eefaf4;
+  --color-primary-100: #d5f3e6;
+  --color-primary-200: #a9e6ce;
+  --color-primary-300: #74d3ae;
+  --color-primary-400: #3cbd8e;
+  --color-primary-500: #16a574;
+  --color-primary-600: #0b8a60;
+  --color-primary-700: #087a55;
+  --color-primary-800: #056b4b;
+  --color-primary-900: #04533b;
+  --color-primary-950: #022e21;
+
+  /* Electric accent, used sparingly for highlights and primary CTAs on dark. */
+  --color-volt-200: #effcc4;
+  --color-volt-300: #e4fa8e;
+  --color-volt-400: #d4f55b;
+  --color-volt-500: #bde234;
+
+  --color-ink: #0b1f17;
+  --color-sand: #f5f4ee;
+  --color-muted: #5b6b63;
+  --color-line: #e3e6df;
+
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
+}
+
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: var(--color-ink);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Faint grid used on dark brand surfaces. */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
 }
