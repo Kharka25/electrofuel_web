@@ -45,7 +45,7 @@ export function BuiltForNigeria() {
           description="Imported charging models assume a stable grid. We didn’t. Electrofuel is engineered from the ground up for local conditions."
           className="lg:sticky lg:top-28 lg:self-start"
         />
-        <div className="grid gap-px overflow-hidden rounded-3xl bg-line sm:grid-cols-2">
+        <div className="grid gap-[2px] overflow-hidden rounded-3xl bg-line sm:grid-cols-2">
           {features.map(({ icon: Icon, title, body }) => (
             <div key={title} className="bg-white p-8">
               <Icon className="size-7 text-primary-700" />

@@ -28,8 +28,43 @@
   --color-muted: #5b6b63;
   --color-line: #e3e6df;
 
-  --font-sans: var(--font-body);
-  --font-display: var(--font-heading);
+  --font-sans: var(--font-manrope);
+  --font-display: var(--font-manrope);
+
+  /* Hero accent glow: slow loop along the bottom of the hero. */
+  --animate-glow-drift: glow-drift 16s ease-in-out infinite;
+  --animate-glow-drift-alt: glow-drift-alt 20s ease-in-out infinite;
+
+  @keyframes glow-drift-alt {
+    0%,
+    100% {
+      transform: translate(0, 0) scale(1);
+    }
+    30% {
+      transform: translate(-28%, 22%) scale(1.12);
+    }
+    60% {
+      transform: translate(-45%, -8%) scale(0.92);
+    }
+    80% {
+      transform: translate(-15%, 30%) scale(1.05);
+    }
+  }
+  @keyframes glow-drift {
+    0%,
+    100% {
+      transform: translate(0, 0) scale(1);
+    }
+    25% {
+      transform: translate(35%, -18%) scale(1.1);
+    }
+    50% {
+      transform: translate(75%, 4%) scale(0.95);
+    }
+    75% {
+      transform: translate(25%, -28%) scale(1.15);
+    }
+  }
 }
 
 :root {
@@ -53,4 +88,45 @@ body {
     linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
     linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
   background-size: 40px 40px;
+}
+
+/* Charge map pins (rendered by Leaflet as raw HTML). */
+.ef-pin {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  border: 3px solid #fff;
+  box-shadow: 0 6px 16px rgb(2 46 33 / 0.3);
+  transition: transform 150ms;
+}
+.ef-pin span {
+  transform: rotate(45deg);
+  font: 700 14px/1 var(--font-sans);
+  color: #fff;
+}
+.ef-pin--free {
+  background: var(--color-primary-700);
+}
+.ef-pin--busy {
+  background: var(--color-muted);
+}
+.ef-pin--loading {
+  background: var(--color-primary-300);
+}
+.ef-pin--selected {
+  background: var(--color-primary-950);
+  transform: rotate(-45deg) scale(1.2);
+}
+.ef-pin--selected span {
+  color: var(--color-volt-400);
+}
+.leaflet-container {
+  font-family: var(--font-sans);
+}
+/* Soften the default OSM palette so brand pins stand out. */
+.leaflet-tile-pane {
+  filter: saturate(0.55) contrast(0.95);
 }

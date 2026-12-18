@@ -1,6 +1,7 @@
-import { CreditCard, Plug, Search, Smartphone } from "lucide-react";
+import { CreditCard, Plug, Search } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { StoreButtons } from "@/components/ui/store-buttons";
 
 const steps = [
   {
@@ -18,12 +19,6 @@ const steps = [
     title: "Pay",
     body: "You only pay for the energy you use, straight from your naira wallet or card.",
   },
-];
-
-// TODO: point these at the real store listings once published.
-const stores = [
-  { label: "App Store", sub: "Download on the", href: "#" },
-  { label: "Google Play", sub: "Get it on", href: "#" },
 ];
 
 export function AppSteps() {
@@ -45,30 +40,14 @@ export function AppSteps() {
                   <span className="grid size-12 place-items-center rounded-2xl bg-volt-400 text-ink">
                     <Icon className="size-6" />
                   </span>
-                  <span className="font-display text-5xl font-extrabold text-white/10">
-                    0{i + 1}
-                  </span>
+                  <span className="font-display text-5xl font-extrabold text-white">0{i + 1}</span>
                 </div>
                 <h3 className="mt-8 font-display text-2xl font-bold text-white">{title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-white/70">{body}</p>
               </li>
             ))}
           </ol>
-          <div className="mt-12 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            {stores.map((store) => (
-              <a
-                key={store.label}
-                href={store.href}
-                className="flex w-full items-center gap-3 rounded-2xl bg-white px-5 py-3 text-ink transition-colors hover:bg-volt-200 sm:w-auto"
-              >
-                <Smartphone className="size-6" />
-                <span className="text-left leading-tight">
-                  <span className="block text-[11px] text-muted">{store.sub}</span>
-                  <span className="block font-semibold">{store.label}</span>
-                </span>
-              </a>
-            ))}
-          </div>
+          <StoreButtons className="mt-12 items-center justify-center" />
         </Container>
       </div>
     </section>

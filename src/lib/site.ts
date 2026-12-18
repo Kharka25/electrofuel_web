@@ -7,7 +7,7 @@ export const siteConfig = {
     { label: "Drivers", href: "/#drivers" },
     { label: "Fleets", href: "/#fleets" },
     { label: "Host a charger", href: "/#hosts" },
-    { label: "Locations", href: "/#locations" },
+    { label: "Charge map", href: "/map" },
     { label: "FAQ", href: "/#faq" },
   ],
   // TODO: replace with the real contact address.

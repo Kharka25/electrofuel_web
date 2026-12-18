@@ -8,7 +8,7 @@ const columns = [
     title: "Charge",
     links: [
       { label: "For drivers", href: "/#drivers" },
-      { label: "Find a charger", href: "/#locations" },
+      { label: "Find a charger", href: "/map" },
       { label: "Get the app", href: "/#app" },
     ],
   },

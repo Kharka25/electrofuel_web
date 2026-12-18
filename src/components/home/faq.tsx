@@ -49,7 +49,7 @@ export function Faq() {
         />
         <div className="divide-y divide-line border-y border-line">
           {faqs.map(({ q, a }) => (
-            <details key={q} className="group py-6">
+            <details key={q} name="faq" className="group py-6">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-semibold text-ink [&::-webkit-details-marker]:hidden">
                 {q}
                 <span className="grid size-9 shrink-0 place-items-center rounded-full bg-sand transition-transform group-open:rotate-45">

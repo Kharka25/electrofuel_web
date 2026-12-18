@@ -27,13 +27,22 @@ npm run dev        # http://localhost:3000
 
 ```
 src/
-  app/                 routes, root layout, globals.css (design tokens)
+  app/
+    api/stations/          live availability (simulated)
+    map/                   full-screen charge map
   components/
-    layout/            Header, Footer
-    ui/                Button, Container, other primitives
-  lib/                 utils (cn), site config
-  hooks/  types/
-public/images  public/icons
+    home/                  homepage sections
+    map/                   ChargeMap (sidebar + Leaflet map)
+    layout/  ui/  brand/
+  lib/
+    charging/              sample station data
+    site.ts  utils.ts
 ```
 
 Design tokens live in `src/app/globals.css` as CSS variables mapped into Tailwind via `@theme`.
+
+## Before launch
+
+- Replace sample stations and simulated availability with the charging backend.
+- Map tiles use OpenStreetMap's public servers, which are for light use only — switch to a keyed tile provider.
+- Add real App Store / Google Play links in `src/components/ui/store-buttons.tsx`.
